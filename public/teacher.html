@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveQuiz | لوحة الأستاذ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">L</span><span>LiveQuiz</span></div>
+    <div class="teacher-tag"><span class="teacher-avatar">أ</span><div><b>فضاء الأستاذ</b><small>إدارة الاختبارات</small></div></div>
+    <nav>
+      <button class="nav-link active" data-view="dashboard">⌂ <span>الرئيسية</span></button>
+      <button class="nav-link" data-view="builder">＋ <span>إنشاء اختبار</span></button>
+      <button class="nav-link" data-view="quizzes">▤ <span>اختباراتي</span></button>
+      <button class="nav-link" data-view="live">◉ <span>الجلسة المباشرة</span></button>
+    </nav>
+    <div class="side-bottom">LiveQuiz · منصة الاختبارات المباشرة</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <span class="online-pill"><i></i> لوحة الأستاذ</span>
+    </header>
+    <section class="view active" id="dashboard">
+      <div class="stats">
+        <article class="stat"><span>عدد الاختبارات</span><strong id="quizCount">0</strong></article>
+        <article class="stat"><span>نظام الاختبار</span><strong>مباشر</strong></article>
+        <article class="stat"><span>دخول الطلبة</span><strong>QR</strong></article>
+      </div>
+      <div class="section-head"><h2>آخر الاختبارات</h2><button class="link-btn" data-open="quizzes">عرض الكل</button></div>
+      <div id="recentList" class="quiz-grid"><div class="empty">لم تنشئي أي اختبار بعد.</div></div>
+    </section>
+
+    <section class="view" id="builder">
+      <div class="panel">
+        <div class="section-head"><div><h2>إنشاء اختبار جديد</h2></div></div>
+        <form id="quizForm">
+          <label>عنوان الاختبار<input id="quizTitle" required maxlength="100" placeholder="مثلاً:الشريعة "></label>
+          <div class="section-head question-head"><h3>أسئلة الاختبار</h3><button type="button" class="btn outline" id="addQuestion">＋ إضافة سؤال</button></div>
+          <div id="questionEditor"></div>
+          <div class="form-actions"><button class="btn gold" type="submit">حفظ الاختبار</button><button class="btn light" type="button" data-open="dashboard">إلغاء</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="quizzes">
+      <div class="section-head"><div><h2>اختباراتي</h2><p>الاختبارات المحفوظة في قاعدة البيانات.</p></div><button class="btn gold" data-open="builder">＋ اختبار جديد</button></div>
+      <div id="allList" class="quiz-grid"></div>
+    </section>
+
+    <section class="view" id="live">
+      <div class="panel" id="liveEmpty"><h2>لا توجد جلسة مفتوحة</h2></div>
+      <div class="panel hidden" id="livePanel">
+        <div class="live-head"><div><span class="eyebrow">رمز الانضمام</span><h2 id="sessionCode" class="session-code">------</h2><p id="sessionTitle"></p></div><img id="qrImage" class="qr" alt="QR Code"></div>
+        <p class="join-url" id="joinUrl"></p>
+        <div class="live-status" id="liveStatus">بانتظار الطلبة</div>
+        <div class="live-actions">
+          <button class="btn gold" id="launchBtn">إطلاق الاختبار</button>
+          <button class="btn light" id="pauseBtn" disabled>إيقاف مؤقت</button>
+          <button class="btn light" id="resumeBtn" disabled>استئناف</button>
+          <button class="btn outline" id="nextBtn" disabled>السؤال التالي ←</button>
+          <button class="btn danger" id="endBtn" disabled>إنهاء الاختبار</button>
+        </div>
+        <div class="live-question" id="liveQuestion">لم يبدأ الاختبار بعد.</div>
+        <div class="section-head"><h3>الطلبة المشاركون</h3><b id="studentCount">0</b></div>
+        <div id="studentList" class="student-list"></div>
+        <div id="questionResult" class="result-box hidden"></div>
+        <div id="leaderboard" class="result-box hidden"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

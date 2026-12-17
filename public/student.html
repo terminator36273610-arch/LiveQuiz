@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveQuiz | دخول الطالب</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="student-body">
+  <main class="student-shell">
+    <div class="student-brand"><span class="brand-mark">L</span> LiveQuiz</div>
+    <section class="student-card" id="joinCard">
+      <span class="eyebrow">مرحباً بك في الاختبار المباشر</span>
+      <h1>انضم إلى الاختبار</h1>
+      <p id="quizName">أدخل اسمك واختر صورتك الرمزية.</p>
+      <form id="joinForm">
+        <label>اسم الطالب<input id="studentName" maxlength="30" required placeholder="اكتب اسمك هنا"></label>
+        <label>اختر صورتك الرمزية</label>
+        <div class="avatar-picker" id="avatarPicker">
+          <button type="button" class="avatar-choice selected" data-avatar="🌙">🌙</button>
+          <button type="button" class="avatar-choice" data-avatar="🕌">🕌</button>
+          <button type="button" class="avatar-choice" data-avatar="📖">📖</button>
+          <button type="button" class="avatar-choice" data-avatar="⭐">⭐</button>
+          <button type="button" class="avatar-choice" data-avatar="🏮">🏮</button>
+          <button type="button" class="avatar-choice" data-avatar="✦">✦</button>
+        </div>
+        <button class="btn gold full" type="submit">دخول إلى الاختبار</button>
+      </form>
+      <p class="error" id="joinError"></p>
+    </section>
+
+    <section class="student-card hidden" id="waitingCard">
+      <div class="waiting-icon">⌛</div><h1>أنت داخل الاختبار!</h1>
+      <p>تم تسجيل دخولك بنجاح. انتظر الأستاذ حتى يبدأ الأسئلة.</p>
+      <div class="waiting-badge">بانتظار انطلاق الاختبار...</div>
+      <div id="waitingStudents"></div>
+    </section>
+
+    <section class="student-card hidden" id="questionCard">
+      <div class="question-top"><span id="questionNumber">السؤال 1</span><span class="timer" id="timer">--</span></div>
+      <h1 id="questionText"></h1>
+      <div id="answerOptions" class="answer-options"></div>
+      <p id="answerFeedback" class="feedback"></p>
+    </section>
+
+    <section class="student-card hidden" id="finishedCard">
+      <div class="waiting-icon">🏆</div><h1>انتهى الاختبار</h1>
+      <p>شكراً لمشاركتك! هذه نتيجتك:</p><div id="myFinalResult"></div>
+      <div id="studentLeaderboard"></div>
+    </section>
+  </main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

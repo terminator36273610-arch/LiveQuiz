@@ -1,0 +1,6 @@
+﻿node_modules/
+livequiz.sqlite
+livequiz.sqlite-journal
+.env
+.env.*
+!.env.example
