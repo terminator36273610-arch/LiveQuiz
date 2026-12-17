@@ -769,3 +769,312 @@ textarea {
         font-size: 30px !important;
     }
 }
+
+/* =====================================
+   LIVEQUIZ - STUDENT INTERFACE
+   ===================================== */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.student-body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #f4f6fa;
+    color: #243247;
+}
+
+.student-shell {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 35px 20px 50px;
+}
+
+.student-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #14243d;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.student-brand .brand-mark {
+    flex-shrink: 0;
+}
+
+.student-card {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e7ebf1;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(20, 36, 61, 0.07);
+    margin-bottom: 20px;
+    text-align: right;
+    overflow-wrap: break-word;
+}
+
+.student-card .eyebrow {
+    display: block;
+    color: #a47b35;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.student-card h1 {
+    color: #14243d;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.student-card > p {
+    color: #8490a3;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.student-card form {
+    width: 100%;
+}
+
+.student-card form label {
+    display: block;
+    width: 100%;
+    color: #14243d;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+}
+
+.student-card input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 58px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    border: 1px solid #e1e6ee;
+    border-radius: 12px;
+    background: #fbfcfe;
+    font-size: 15px;
+    text-align: right;
+}
+
+.avatar-picker {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0 25px;
+}
+
+.avatar-choice {
+    width: 53px;
+    height: 53px;
+    flex: 0 0 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e7ebf1;
+    border-radius: 14px;
+    background: #f8f9fc;
+    font-size: 25px;
+}
+
+.avatar-choice.selected {
+    background: #f4e6c8;
+    border: 2px solid #d6ad60;
+    transform: translateY(-2px);
+}
+
+.student-card .btn.full {
+    display: flex;
+    width: 100%;
+    min-height: 55px;
+    margin-top: 20px;
+    font-size: 15px;
+    border-radius: 12px;
+}
+
+.student-card .error {
+    color: #d9534f;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.waiting-icon {
+    font-size: 55px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.waiting-badge {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 12px;
+    background: #f4e6c8;
+    color: #846124;
+    text-align: center;
+    font-weight: 700;
+}
+
+#waitingStudents,
+#myFinalResult,
+#studentLeaderboard {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.question-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: #8490a3;
+    font-weight: 700;
+}
+
+.timer {
+    min-width: 48px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #f4e6c8;
+    color: #846124;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#questionText {
+    font-size: 23px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    width: 100%;
+}
+
+.answer-options button {
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    padding: 13px;
+    border: 1px solid #e7ebf1;
+    border-radius: 12px;
+    background: #f8f9fc;
+    color: #243247;
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.answer-options button:hover {
+    border-color: #d6ad60;
+    background: #fdf9f0;
+}
+
+.feedback {
+    margin-top: 20px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+#finishedCard {
+    text-align: center;
+}
+
+#finishedCard h1 {
+    text-align: center;
+}
+
+#studentLeaderboard {
+    text-align: right;
+}
+
+/* Student mobile layout */
+@media (max-width: 600px) {
+    .student-shell {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px 14px 35px;
+        margin: 0 auto;
+    }
+
+    .student-brand {
+        font-size: 21px;
+        margin-bottom: 25px;
+    }
+
+    .student-card {
+        width: 100%;
+        padding: 23px 18px;
+        border-radius: 17px;
+    }
+
+    .student-card h1 {
+        font-size: 25px;
+    }
+
+    .student-card > p {
+        font-size: 13px;
+    }
+
+    .student-card input {
+        height: 54px;
+        font-size: 14px;
+    }
+
+    .avatar-picker {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .avatar-choice {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        font-size: 23px;
+    }
+
+    .answer-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #questionText {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .student-shell {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .student-card {
+        padding: 20px 14px;
+    }
+
+    .student-card h1 {
+        font-size: 22px;
+    }
+}
